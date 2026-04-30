@@ -1,0 +1,14 @@
+[project]
+name = "crypto-tax"
+version = "0.1.0"
+description = "Crypto tax-lot calculator. Reads exchange CSVs, computes FIFO/LIFO/HIFO cost basis, generates IRS Form 8949 line items."
+requires-python = ">=3.11"
+dependencies = ["click>=8.1.0", "pydantic>=2.9.0", "pandas>=2.2.0"]
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+[project.scripts]
+cryptotax = "src.cli:cli"
